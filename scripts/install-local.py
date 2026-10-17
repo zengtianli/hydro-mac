@@ -8,11 +8,15 @@ from pathlib import Path
 import plistlib
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
 PRODUCT = 'io.github.zengtianli.HydroMac'
+APPLICATION_ROOTS = (Path('/Applications'), Path.home() / 'Applications')
+TRASH = Path.home() / '.Trash'
+CLI_LINK = Path.home() / '.local/bin/hydromac'
 
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 def info(path): return plistlib.loads((path / 'Contents/Info.plist').read_bytes())
@@ -29,6 +33,34 @@ def signature(path):
     designated = next(x for x in (requirement.stdout + requirement.stderr).splitlines() if x.startswith('designated =>'))
     return authority, designated
 
+def atomic_write(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent, prefix='.' + path.name + '-', delete=False) as stream:
+            temporary = Path(stream.name)
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+        temporary.replace(path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+def installed_receipt(receipt_bytes, manifest):
+    """Retain the original build provenance byte for byte, never rebind an old App."""
+    digest = hashlib.sha256(receipt_bytes).hexdigest()
+    archive = ROOT / 'build/accept/installed-receipts' / digest
+    payloads = {'build-receipt.json': receipt_bytes,
+                'files.json': (json.dumps(manifest, ensure_ascii=False, sort_keys=True, indent=2) + '\n').encode()}
+    for name, data in payloads.items():
+        path = archive / name
+        if path.exists():
+            assert path.read_bytes() == data, 'Existing installation provenance differs; preserve it'
+        else:
+            atomic_write(path, data)
+    return archive / 'build-receipt.json', digest
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--app', type=Path, required=True)
@@ -36,15 +68,22 @@ def main():
     args = parser.parse_args()
     source = args.app.resolve(); receipt_path = args.receipt.resolve()
     assert source.is_relative_to(ROOT / 'build') and not args.app.is_symlink(), 'Source must be this product build output'
-    receipt = json.loads(receipt_path.read_text()); artifact = receipt['artifact']; expected = info(source)
+    receipt_bytes = receipt_path.read_bytes()
+    receipt = json.loads(receipt_bytes); artifact = receipt['artifact']; expected = info(source)
     assert expected['CFBundleIdentifier'] == artifact['bundle_id'] == PRODUCT
     assert str(expected['CFBundleVersion']) == str(artifact['build']) and expected['CFBundleShortVersionString'] == artifact['version']
     assert sha(source / artifact['executable']) == artifact['sha256']
-    assert all(sha(ROOT / p) == h for p, h in receipt['source']['files'].items()), 'Source changed after actual compilation'
+    sys.path.insert(0, str(Path.home() / 'Apps/chapter/engine'))
+    import app_sop
+    product = app_sop.load_apps('hydro-mac-oss')[0]
+    assert Path(product['repo']).resolve() == ROOT, 'Chapter registration must point to this product repository'
+    valid, reason = app_sop.verify_build_receipt(product, source, receipt_path=receipt_path, code_only=True)
+    assert valid, reason
+    assert receipt_path.read_bytes() == receipt_bytes, 'Build receipt changed during verification'
     authority, requirement = signature(source)
     manifest = json.loads((source.parent / 'files.json').read_text())
     assert files(source) == manifest, 'Signed package differs from returned file manifest'
-    roots = [Path('/Applications'), Path.home() / 'Applications']
+    roots = APPLICATION_ROOTS
     found = []
     for base in roots:
         for path in base.glob('*.app'):
@@ -79,12 +118,12 @@ def main():
         raise
     retired = None
     if previous.exists():
-        trash = Path.home() / '.Trash' / ('hydromac-local-' + time.strftime('%Y%m%d-%H%M%S') + '-' + str(os.getpid()))
+        trash = TRASH / ('hydromac-local-' + time.strftime('%Y%m%d-%H%M%S') + '-' + str(os.getpid()))
         trash.mkdir(parents=True); retired = trash / destination.name; previous.rename(retired)
     stage.rmdir()
     proof = {'schema_version': 1, 'mode': 'local_iteration', 'app': str(destination), 'bundle_id': PRODUCT,
              'version': artifact['version'], 'build': artifact['build'], 'main_sha256': sha(destination / artifact['executable']),
-             'receipt': str(receipt_path), 'receipt_sha256': sha(receipt_path), 'identity': authority,
+             'receipt': str(receipt_path), 'receipt_sha256': hashlib.sha256(receipt_bytes).hexdigest(), 'identity': authority,
              'designated_requirement': requirement, 'all_files_match': files(destination) == manifest,
              'previous': old_info, 'retired_app': str(retired) if retired else None,
              'notarized': False, 'published': False, 'launched': False, 'processes_terminated': False}
@@ -92,15 +131,22 @@ def main():
     staple = subprocess.run(['xcrun', 'stapler', 'validate', str(destination)], capture_output=True, text=True, timeout=60)
     proof['notarized'] = assessment.returncode == 0 and 'source=Notarized Developer ID' in assessment.stderr and staple.returncode == 0
     proof['gatekeeper'] = assessment.stdout + assessment.stderr
+    archived_receipt, digest = installed_receipt(receipt_bytes, manifest)
+    canonical = ROOT / 'perf/build-receipt.json'
+    proof.update(receipt=str(archived_receipt), receipt_sha256=digest,
+                 candidate_receipt=str(receipt_path), canonical_receipt=str(canonical))
     out = ROOT / 'build/install-product-basics-20261015/installed-proof.json'
     out.parent.mkdir(parents=True, exist_ok=True)
     if out.exists():
         saved = out.with_name('previous-proof-' + str(json.loads(out.read_text())['build']) + '.json')
         if not saved.exists(): saved.write_bytes(out.read_bytes())
-    out.write_text(json.dumps(proof, ensure_ascii=False, indent=2) + '\n')
+    atomic_write(out, (json.dumps(proof, ensure_ascii=False, indent=2) + '\n').encode())
+    # Chapter's default receipt describes the installed App, not the newest
+    # candidate. Publication follows the actual swap and every installed check.
+    atomic_write(canonical, receipt_bytes)
     print(json.dumps(proof, ensure_ascii=False))
     # Only the public product CLI is linked. An unrelated command or existing target is preserved.
-    link = Path.home() / '.local/bin/hydromac'
+    link = CLI_LINK
     if not link.exists() and not link.is_symlink():
         link.parent.mkdir(parents=True, exist_ok=True)
         link.symlink_to(destination / 'Contents/Resources/bin/hydromac')

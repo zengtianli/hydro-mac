@@ -20,7 +20,7 @@ PATTERNS = ['Sources/**', 'build.sh', 'scripts/*.py', 'scripts/*.sh', 'scripts/h
 def sign_built(stage):
     """Separate producer phase, executed inside Chapter's real build transaction."""
     stage = stage.resolve()
-    if stage.parent != ROOT / 'build' or not stage.name.startswith('local-fast-'):
+    if stage.parent != ROOT / 'build/accept' or not stage.name.startswith('local-fast-'):
         raise ValueError('Signing output must be this product local-fast build directory')
     target = stage / APP_NAME
     subprocess.run(['ditto', str(ROOT / 'build' / APP_NAME), str(target)], check=True)
@@ -59,10 +59,12 @@ def main():
                 product = app_sop.load_apps('hydro-mac-oss')[0]
                 if Path(product['repo']).resolve() != ROOT:
                     raise ValueError('Chapter registration must point to this product repository')
-                stage = Path(tempfile.mkdtemp(prefix='local-fast-', dir=ROOT / 'build'))
-                receipt = ROOT / 'perf/build-receipt.json'
-                if receipt.exists():
-                    (stage / 'before-build-receipt.json').write_bytes(receipt.read_bytes())
+                # A successful build is still only a candidate. Keep its real
+                # receipt separate until the installer verifies the replacement.
+                candidates = ROOT / 'build/accept'
+                candidates.mkdir(parents=True, exist_ok=True)
+                stage = Path(tempfile.mkdtemp(prefix='local-fast-', dir=candidates))
+                receipt = stage / 'build-receipt.json'
                 command = 'bash build.sh && ' + shlex.join([
                     sys.executable, str(Path(__file__).resolve()), '--sign-built', str(stage)])
                 artifact = stage / APP_NAME
@@ -70,7 +72,6 @@ def main():
                 valid, reason = app_sop.verify_build_receipt(product, artifact, receipt_path=receipt)
                 if not valid:
                     raise ValueError(reason)
-                (stage / 'build-receipt.json').write_bytes(receipt.read_bytes())
         except sim_lane.Busy as error:
             print('Build deferred: ' + str(error), file=sys.stderr)
             return 75
@@ -79,8 +80,10 @@ def main():
             return error.returncode
         # Installation is outside the SDK slot, retaining the product-output guard.
         if args.install:
-            subprocess.run([sys.executable, str(ROOT / 'scripts/install-local.py'),
-                            '--app', str(artifact), '--receipt', str(receipt)], check=True, cwd=ROOT)
+            installed = subprocess.run([sys.executable, str(ROOT / 'scripts/install-local.py'),
+                                        '--app', str(artifact), '--receipt', str(receipt)], cwd=ROOT)
+            if installed.returncode:
+                return installed.returncode
         print(json.dumps({'artifact': str(artifact), 'receipt': str(receipt),
                           'installed': args.install, 'notarization_requested': False,
                           'published': False}, ensure_ascii=False), flush=True)
