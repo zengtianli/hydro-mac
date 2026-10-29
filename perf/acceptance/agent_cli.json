@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "name": "agent_cli",
+  "app_id": "hydro-mac-oss",
+  "command": "~/Dev/.venv/bin/python ~/Apps/chapter/engine/acceptors/agent_cli.py",
+  "exit_code": 0,
+  "status": "passed",
+  "started_at": "2026-10-16T20:19:32.902405+08:00",
+  "finished_at": "2026-10-16T20:19:33.188154+08:00",
+  "input_sha256": "b5d6efc7685bbb62c1230d8b9b3926d52e9a86dadc3c1aca0fbd2f15ea3fadfa",
+  "log": "perf/acceptance/run-vl237onq/agent_cli.log",
+  "log_sha256": "95265f9581062dc1c6bd16883b852595475fc6a31949f499d7018b5efdc72bc7",
+  "summary": "界面功能对照 15 项：命令 14 项，只能真人或只在窗口 1 项，暂缺 0 项；读回 hydromac status",
+  "detail": {
+    "summary": "界面功能对照 15 项：命令 14 项，只能真人或只在窗口 1 项，暂缺 0 项；读回 hydromac status",
+    "passed": true,
+    "registered": true,
+    "digest": "c34778b31fd61c6bee06b1f9d370cb94b84c55cecf2946bae68d10baa914a4b7",
+    "form": "mac",
+    "readback": "hydromac status",
+    "readback_found": true,
+    "readback_run": {
+      "exit_code": 0
+    },
+    "counts": {
+      "total": 15,
+      "command": 14,
+      "human": 1,
+      "device": 0,
+      "missing": 0
+    },
+    "missing": [],
+    "human": [
+      {
+        "name": "打开配置与更新窗口",
+        "reason": "打开「配置与更新」窗口、实际文件选择对话框、键盘焦点与窗口布局。"
+      }
+    ],
+    "device": [],
+    "problems": [],
+    "commands": {
+      "hydromac": {
+        "link": "~/.local/bin/hydromac",
+        "exit_code": 0,
+        "has_json": true,
+        "has_exit_codes": true,
+        "summary": "usage: hydromac <command> [--json]",
+        "error": null
+      }
+    },
+    "features": [
+      {
+        "name": "八计算器与功能搜索",
+        "kind": "command",
+        "value": "hydromac list",
+        "found": true
+      },
+      {
+        "name": "年报导入与查询",
+        "kind": "command",
+        "value": "hydromac calc annual",
+        "found": true
+      },
+      {
+        "name": "纳污示例与Excel导入计算导出",
+        "kind": "command",
+        "value": "hydromac calc capacity",
+        "found": true
+      },
+      {
+        "name": "水效评估与Excel导入",
+        "kind": "command",
+        "value": "hydromac calc efficiency",
+        "found": true
+      },
+      {
+        "name": "水库调度与Excel导入导出",
+        "kind": "command",
+        "value": "hydromac calc reservoir",
+        "found": true
+      },
+      {
+        "name": "河区导入调度与TSV导出",
+        "kind": "command",
+        "value": "hydromac calc district",
+        "found": true
+      },
+      {
+        "name": "灌溉需水导入计算与TSV生成",
+        "kind": "command",
+        "value": "hydromac calc irrigation",
+        "found": true
+      },
+      {
+        "name": "降雨六步管线导入导出",
+        "kind": "command",
+        "value": "hydromac calc rainfall",
+        "found": true
+      },
+      {
+        "name": "地理编码批处理及离线坐标转换",
+        "kind": "command",
+        "value": "hydromac calc geocode",
+        "found": true
+      },
+      {
+        "name": "启动计算器偏好",
+        "kind": "command",
+        "value": "hydromac preferences set",
+        "found": true
+      },
+      {
+        "name": "快捷键设置及开关",
+        "kind": "command",
+        "value": "hydromac shortcuts set",
+        "found": true
+      },
+      {
+        "name": "配置导入导出及iCloud开关",
+        "kind": "command",
+        "value": "hydromac config",
+        "found": true
+      },
+      {
+        "name": "更新检查与选项",
+        "kind": "command",
+        "value": "hydromac update",
+        "found": true
+      },
+      {
+        "name": "已装版本与账号形态",
+        "kind": "command",
+        "value": "hydromac status",
+        "found": true
+      },
+      {
+        "name": "打开配置与更新窗口",
+        "kind": "human",
+        "value": "打开「配置与更新」窗口、实际文件选择对话框、键盘焦点与窗口布局。"
+      }
+    ]
+  },
+  "previous_observation": {
+    "path": "perf/acceptance/attempts/agent_cli/20261016T201932899889+0800-exqauofz",
+    "manifest_sha256": "db24181226359fa9cfacf23611cd1a88372212e67481a9ca16c9609d9293eefd"
+  },
+  "run_id": "run-vl237onq",
+  "evidence_file": "perf/acceptance/run-vl237onq/agent_cli.json"
+}

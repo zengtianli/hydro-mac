@@ -1,0 +1,10 @@
+{
+  "summary": "functionality: 0/1 actual checks",
+  "checks": {
+    "execution_completed": false
+  },
+  "evidence": "perf/acceptance/functionality-7cb927ef549f4118acf6202a27f75744/raw.json",
+  "evidence_sha256": "281af7af602a3f9b1b6e31260da5406b5bf2d4aa2cf0341bd1691f0766353dc0",
+  "method": "real_product",
+  "error": "ValueError: Product/receipt mismatch (build): expected 38, found 37"
+}

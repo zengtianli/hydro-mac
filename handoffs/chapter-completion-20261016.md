@@ -57,3 +57,27 @@ e58fd14 的真实槽内编译、Developer ID 签名/公证/测试完成，安装
 实际推送回读：`git fetch origin main && git push origin main` 成功，b2d2630..effd9ec 的四个本轮提交已到 origin/main；`git rev-list '@{u}..HEAD'` 为空，`git status -sb` 不 ahead，GitHub `git ls-remote origin refs/heads/main` 与本机 HEAD 均为 effd9ecde64e43960d00e9a664b04017b02d8968。此段交接更新也限定本文件正常提交/推送，最终状态以同样的实时 Git 回读为准，不让最后交接留在本机领先。
 
 队列已实际记录共享资源 Busy：6bde9f2c7e1345baa229f77ad79370bb 在 19:53:09 返回 75，原调度安排 next_attempt_at 19:53:40，resource_retries 1/3；没有同因模型重跑。最终只读整体原件 build/sop-public-variant-final-20261016.json 仍显示当前源码 test/receipt/install 待补、旧素材/性能待原队列、App Release 未更新；这不是全产品已通过。已装版本仍明确为 (26)，最新真实侧栏修复尚未装机。目录整体发布的 p/lintel.html 责任交 owner lintel，不在本仓绕过或改别人页面，不生成本人确认问题。
+
+## 2026-10-16 当前公开包、发行与入口计划接续
+
+本次 Chapter 续派身份 PID 44215 / chapter-task:03ee67e4186c47388237b70dcb79d059；所有本轮写入前沿此身份逐路径 check，未另开或释放原声明。继续本仓有限范围：原并行构建入口和实际侧栏修复的验证、当前公开包安装/发行回读、历史实测说明、旧入口计划及本交接；共享资源仍沿 BuildSlot、原签名/安装器、既有公开 origin、Chapter 固定验收和 Lintel。素材/性能交原队列，不加模型采样循环，不改其他产品/服务。
+
+478c1de 修 scripts/test_product.py 的必要构建准入顺序：已有回执文件 SHA 已能证明需重编时，先申请原 BuildSlot，再读取慢的总部登记；缓存有效时不占 SDK 槽，总部 verify_build_receipt 仍是最终判据，发现新/缺产物才补申请。本产品非阻塞输出锁与真实设备/采样保护全部保留；Busy 仍为 75，不绕准入或锁。真实编译、原 Developer ID 签名、公证及无界面测试已完成，当前源码候选为 1.0.1 (31)，不再重编相同输入。
+
+20:15 沿原 `bash build.sh --install --prepared "$PWD/build/release/水利工具箱.app"` 实际安装公开包 1.0.1 (31)。公开 bundle 仍 io.github.zengtianli.HydroMac，原完整 Developer ID designated requirement 保留；主程序 SHA256 4e05a5408cd4eb66cce14d60080a6a0cf4ddfcd7ea850df0441605a54f56fd6e，receipt SHA256 77130fcbc9ea5c3de0607af7a76e0ce80733edfea0fc97a991c48b0db920b0d6，source SHA256 f486ec118488e65011dd4a2192e659b3ec8463e7daf954acff3811ff20bea2ef，编译源提交 478c1def44adfe7565365f2f67613d8b6717fc21。实际安装原件 build/install-product-basics-20261015/installed-proof.json 核版本、逐文件一致、签名/加固运行时/时间戳、公证/Gatekeeper/stapler；旧 (26) 保留到 Trash 可回溯，没有启动真实窗口、终止后台或改用户配置/账号/iCloud。
+
+默认已装版的 Chapter 固定验收均实际通过：functionality 36/36（run-ps8e5ktv）、recovery 8/8（run-3y7rrgsa）、privacy 37/37（run-ooiz_pcy）、native_ui 44/44（run-z2ahuzb9）、agent_cli 15 项（run-vl237onq）、cli_entry（run-xua51rcw）、product_basics 56/56、完整 14 行为（run-6p8q3a4u）、installed_icon（run-g8s6qyux）。native_ui 原始 SHA256 8058aa6a9d0ca3c6ba9a84c8e70641f19458a9f9a775b09e51bc43dc6d8c6201，真实降雨按钮、六步管线、状态、选中行可读性与隐藏策略全部通过，截图实际读取复核。此前 (26) 的 41/44 失败原件保留，未删断言或写豁免。正式 perf/delivery-evidence.json 均由 app_sop 写入。20:34 又沿 `chapter sop run --app hydro-mac-oss --test-only --json` 对已核缓存包补总部当前输入测试记录，当前 test=ok，原件 build/sop-current31-test-20261016.json；无再次编译。
+
+20:23 按原长期授权真正发布 GitHub v1.0.1-31，正式非 draft/非 prerelease，源码 target 为 478c1de。构建号沿总部 GitHub 更新解析的既有标签后缀传递，不复制更新器。发行地址 https://github.com/zengtianli/hydro-mac/releases/tag/v1.0.1-31，公开 HydroMac-1.0.1-arm64.zip 为 3136172 bytes / SHA256 05e44322725bfcd95979a91c328bacc654b72726801b09346d47600ebf6a6ede。真实匿名 HTTPS 下载、解压后核同 bundle/版本/主程序与完整 files.json，codesign deep/strict、Gatekeeper Notarized Developer ID、stapler 均通过；与实际装机完全一致。新 perf/release.json 仅记录该真实发行与回读事实，本机忽略的 project.yaml 将 sop.release 指向它，保留旧 dist/release-manifest.json，不手写验收证据、不送 App Store/Mac App Store 审核。
+
+同一已装 (31) 的隔离重识别副本还通过真正默认 URLSession HTTPS 访问正式 GitHub 更新源，没有 URLProtocol 或测试响应：build/release/isolated-published-update/live-update.json 实际退出 0，当前/最新均 1.0.1 (31)、state=up_to_date，公开下载 URL/大小/SHA 正确。副本偏好与支持目录自有，真实用户设置未改变。iCloud 仍只证明本机隔离目录往返/冲突/恢复，苹果服务器跨设备传输未验证；该界限保持。
+
+发布后修本仓 perf/lightweight.json 的 scope 说明及共享 perf_block 生成的 README 双语标记区块：明确旧 2026-10-12 本地验收 (8) 与旧 v1.0.0 下载包数字不代表当前公开 (31)。所有原数字、采样日期、输入/原始证据 SHA 保持相同，不把范围说明冒充重测。产品真实 Lintel 计划 /Users/tianli/Library/Application Support/Lintel/previews/hydro-mac/dc4b68f148144b0dbdc2554956c5310d/lintel-plan.json 为 ready=true / issues=[]；`chapter promo check --app hydro-mac-oss --out <上述计划的 out> --json` 同样通过，原件 build/lintel-current-release-scope-plan-20261016.json / build/lintel-current-release-scope-check-20261016.json。只修版本说明，没有重建源码页面/正式图标/整套素材。
+
+实际 `chapter promo ship --app hydro-mac-oss --work "$PWD/build/lintel-release31-ship-20261016" --confirm-risk --json` 退出 1，原件 build/lintel-release31-ship-20261016.json 为 agent_forbidden，尚未传输。按当前用户指示交 Chapter 主会话执行同命令；不绕 Chapter guard，不请求本人再次授权。该计划映射同产品的自用/公开两入口，主会话须保留其他组件现有已发布字节及原 Lintel 范围检查。
+
+目录旧入口另外仍受 owner lintel 的 p/lintel.html 完整目标检查阻断（build/lintel-entry-sync-result-20261016.json / build/lintel-catalogue-current-build-20261016.json，退出 2），不能由本仓改另一产品或手传 HTML 绕闸。用户要求的 `lintel site plan --site apps-catalogue --json` 最新原件 build/lintel-catalogue-release31-plan-20261016.json 仍 ready=true / issues=[] / out=null，仅配置计划，不代表实际入口已同步；p/hydro-mac-oss.html 原在线 SHA 与验收字节仍不同。修好 Lintel 自身目标后，主会话从本仓执行 `lintel site ship --site apps-catalogue --work "$PWD/build/lintel-entry-sync-20261016-next" --json`，再执行上述 chapter promo ship 回读本产品入口。未重复同因失败。
+
+当前公开包的原 perf 任务 0d0ba84271174b0781de906ecf8df22b 已实际由调度返回 75，next_attempt_at=20:33:07、resource_retries=1/3、deadline=21:02:36；由原队列有界接续，不问本人、不改门。新素材尚未生成成片，仍复用原 docs/demo 原件但明确 stale；接手仅按原 scripts/media/capture.py 的真实连续原片与共享 demo_video.py audio/render/verify 完成受影响降雨素材，不重复已通过验收或重编当前包。CLI 接续入口：`chapter work --once --app hydro-mac-oss --json`；素材入口：`python3 scripts/media/capture.py --out build/media-release31-20261016-next`，然后沿它的 plan.json 调原共享媒体流水线。
+
+最终整体原件 build/sop-release31-final-20261016.json 回读当前版本/构建源/发行已一致；性能就绪冷启动与素材等待原队列，网站发布分别交 Chapter 与 Lintel，不能宣称全维度已通过。源码 478c1de 已正常推送；本节、真实发行记录与 scope/README 修正仅按本轮文件提交推送，提交前核领先内容与原钩子，最终以 `git rev-list '@{u}..HEAD'` 为空、status 不 ahead、远端 main 与本机 HEAD 相同为完成谓词。原 dist/docs/demo/perf untracked、project.yaml 忽略及他人暂存/后台均保留；不改变公开范围、不 force、不改共享生产引擎。

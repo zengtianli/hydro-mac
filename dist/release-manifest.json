@@ -1,0 +1,19 @@
+{
+  "product": "HydroMac",
+  "version": "1.0.0",
+  "tag": "v1.0.0",
+  "bundle_id": "io.github.zengtianli.HydroMac",
+  "build": "1",
+  "source_commit": "e0a4de734d4cb847d6f414d94160f3fedd12e9ff",
+  "executable_sha256": "fdf69ef5841813b17334a5b1235ae8cc1329267b325fbeabb6171e6d1874feee",
+  "filename": "HydroMac-v1.0.0-arm64.zip",
+  "bytes": 2744249,
+  "sha256": "5f1f2bbf30f0a7e96e707033cabd988f18662465dc1267650c37a4fc1dfb5660",
+  "arch": "arm64",
+  "minimum_macos": "14.0",
+  "signing": "ad-hoc; not notarized",
+  "published_at": "2026-07-15T04:30:10Z",
+  "release_url": "https://github.com/zengtianli/hydro-mac/releases/tag/v1.0.0",
+  "download_url": "https://github.com/zengtianli/hydro-mac/releases/download/v1.0.0/HydroMac-v1.0.0-arm64.zip",
+  "recorded_from": "GitHub Release v1.0.0 asset (size and sha256 digest read back 2026-10-12) and the Info.plist inside that archive; no new package was built or published for this record"
+}

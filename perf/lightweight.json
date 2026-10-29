@@ -40,9 +40,9 @@
       "method": "hyperfine 2.0.0 time_wall_clock seconds, 10 runs median; all exit codes 0"
     }
   ],
-  "data": "运行资源为本地源码验收构建，不代表当前公开 Release v1.0.0 的运行性能；下载体积单独读取该公开包。示例数据为包内合成数据。",
-  "data_en": "Runtime figures describe a local source acceptance build and do not represent the public v1.0.0 release. Download bytes are measured separately from that public archive. Sample data is synthetic.",
-  "measurement_scope": "local acceptance build; public archive size recorded separately",
+  "data": "这是 2026-10-12 本地验收构建 1.0.0 (8) 的历史实测，不代表当前公开 Release 1.0.1 (31) 的运行性能；下载体积为旧公开 v1.0.0 包，安装体积为该本地验收构建，均非当前发行包。示例数据为包内合成数据。",
+  "data_en": "These are historical measurements of the local acceptance build 1.0.0 (8) from 2026-10-12 and do not represent the current release 1.0.1 (31). Download size describes the old public v1.0.0 archive; installed size describes that local acceptance build. Neither size describes the current release. Sample data is synthetic.",
+  "measurement_scope": "historical local acceptance build 1.0.0 (8); old public v1.0.0 archive size recorded separately; not current release 1.0.1 (31)",
   "measured_artifact": {
     "version": "1.0.0",
     "build": "8",

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "product": "hydro-mac-oss",
+  "version": "1.0.1",
+  "build": "31",
+  "bundle_id": "io.github.zengtianli.HydroMac",
+  "architecture": "arm64",
+  "minimum_macos": "14.0",
+  "source_commit": "478c1def44adfe7565365f2f67613d8b6717fc21",
+  "source_sha256": "f486ec118488e65011dd4a2192e659b3ec8463e7daf954acff3811ff20bea2ef",
+  "executable_sha256": "4e05a5408cd4eb66cce14d60080a6a0cf4ddfcd7ea850df0441605a54f56fd6e",
+  "build_receipt_sha256": "77130fcbc9ea5c3de0607af7a76e0ce80733edfea0fc97a991c48b0db920b0d6",
+  "tag": "v1.0.1-31",
+  "release_url": "https://github.com/zengtianli/hydro-mac/releases/tag/v1.0.1-31",
+  "download_url": "https://github.com/zengtianli/hydro-mac/releases/download/v1.0.1-31/HydroMac-1.0.1-arm64.zip",
+  "download": "../build/release/HydroMac-1.0.1-arm64.zip",
+  "filename": "HydroMac-1.0.1-arm64.zip",
+  "sha256": "05e44322725bfcd95979a91c328bacc654b72726801b09346d47600ebf6a6ede",
+  "bytes": 3136172,
+  "signing_identity": "Developer ID Application: tianli Zeng (B9LJH93LA4)",
+  "notarized": true,
+  "published_at": "2026-10-16T12:23:00Z",
+  "read_back_at": "2026-10-16T20:28:14.320971+08:00",
+  "readback": {
+    "public_https_sha256": "05e44322725bfcd95979a91c328bacc654b72726801b09346d47600ebf6a6ede",
+    "all_files_match": true,
+    "codesign": true,
+    "gatekeeper": true,
+    "stapler": true
+  }
+}

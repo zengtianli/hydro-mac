@@ -78,7 +78,7 @@ bash scripts/golden-test.sh              # 20 case 数值回归(改任何 calc �
 
 原生 SwiftUI 界面调用随包 Rust 计算引擎；空闲与关键查询分别实测。
 
-<sub>v1.0.0 (8) · Mac18,5 / Apple M6 / macOS 27.2 · 运行资源为本地源码验收构建，不代表当前公开 Release v1.0.0 的运行性能；下载体积单独读取该公开包。示例数据为包内合成数据。 · 2026-10-12。数字来自所列版本与设备的测量记录；当前版本与测量范围以本页说明为准。内存口径为 phys_footprint；CPU 为 60 秒采样窗内 CPU 时间 ÷ 墙钟；大小按十进制 MB。原始数据见 [perf/lightweight.json](perf/lightweight.json)。</sub>
+<sub>v1.0.0 (8) · Mac18,5 / Apple M6 / macOS 27.2 · 这是 2026-10-12 本地验收构建 1.0.0 (8) 的历史实测，不代表当前公开 Release 1.0.1 (31) 的运行性能；下载体积为旧公开 v1.0.0 包，安装体积为该本地验收构建，均非当前发行包。示例数据为包内合成数据。 · 2026-10-12。数字来自所列版本与设备的测量记录；当前版本与测量范围以本页说明为准。内存口径为 phys_footprint；CPU 为 60 秒采样窗内 CPU 时间 ÷ 墙钟；大小按十进制 MB。原始数据见 [perf/lightweight.json](perf/lightweight.json)。</sub>
 <!-- lightweight:end -->
 
 固定验收 `python3 scripts/accept/product_basics.py` 默认验已装版；`--app <候选.app> --receipt <build-receipt.json>` 明确验未安装候选。验收使用真实产品的隔离副本、离屏控件动作、独立偏好域和测试更新传输，覆盖 14 项必测行为；iCloud 本机隔离链路通过不代表苹果跨设备传输已测。

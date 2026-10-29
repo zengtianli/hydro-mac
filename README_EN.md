@@ -80,7 +80,7 @@ The bundled `Contents/Resources/bin/hydromac --help` exposes the same preference
 
 Native SwiftUI with bundled Rust calculations; idle resources and a representative query are measured separately.
 
-<sub>v1.0.0 (8) · Mac18,5 / Apple M6 / macOS 27.2 · Runtime figures describe a local source acceptance build and do not represent the public v1.0.0 release. Download bytes are measured separately from that public archive. Sample data is synthetic. · measured 2026-10-12. Measured on the listed version and device; the current version and measurement scope are described on this page. Memory uses phys_footprint; CPU is CPU time ÷ wall time over a 60-second sampling window; sizes in decimal MB. Raw data: [perf/lightweight.json](perf/lightweight.json).</sub>
+<sub>v1.0.0 (8) · Mac18,5 / Apple M6 / macOS 27.2 · These are historical measurements of the local acceptance build 1.0.0 (8) from 2026-10-12 and do not represent the current release 1.0.1 (31). Download size describes the old public v1.0.0 archive; installed size describes that local acceptance build. Neither size describes the current release. Sample data is synthetic. · measured 2026-10-12. Measured on the listed version and device; the current version and measurement scope are described on this page. Memory uses phys_footprint; CPU is CPU time ÷ wall time over a 60-second sampling window; sizes in decimal MB. Raw data: [perf/lightweight.json](perf/lightweight.json).</sub>
 <!-- lightweight:end -->
 
 ## License

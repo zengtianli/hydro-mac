@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "name": "recovery",
+  "app_id": "hydro-mac-oss",
+  "command": "python3 scripts/accept/recovery.py",
+  "exit_code": 1,
+  "status": "failed",
+  "started_at": "2026-10-17T21:17:01.225329+08:00",
+  "finished_at": "2026-10-17T21:17:01.852785+08:00",
+  "input_sha256": "60b7f26d3c7253f63ee54e55c4a695f30feecd069a10a204fae40b4a8e77483c",
+  "log": "perf/acceptance/run-y3hums55/recovery.log",
+  "log_sha256": "f2a914b42613583fca6f9c9dd03abae9b9348021b0e9485b2ab9803313793ca1",
+  "summary": "recovery: 0/1 actual checks",
+  "detail": {
+    "summary": "recovery: 0/1 actual checks",
+    "checks": {
+      "execution_completed": false
+    },
+    "evidence": "perf/acceptance/recovery-458bbc33ab134a7f90a648197ebad066/raw.json",
+    "evidence_sha256": "17af82e17ac00d23b1158f0ff0810cb1685cf4b9ad7785b2653efbeb4e88e097",
+    "method": "real_product",
+    "error": "ValueError: Product/receipt mismatch (build): expected 38, found 37"
+  },
+  "previous_observation": {
+    "path": "perf/acceptance/attempts/recovery/20261017T211701118318+0800-it0dgyt6",
+    "manifest_sha256": "7a9892163a2d629cfafe09bf2baa7f5603fe2bac0bae3f5fc4b4f2120754ab24"
+  },
+  "run_id": "run-y3hums55",
+  "evidence_file": "perf/acceptance/run-y3hums55/recovery.json"
+}

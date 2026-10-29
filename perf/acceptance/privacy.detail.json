@@ -1,0 +1,10 @@
+{
+  "summary": "privacy: 0/1 actual checks",
+  "checks": {
+    "execution_completed": false
+  },
+  "evidence": "perf/acceptance/privacy-d675063c2d734d6f909bf4f0fbf2246d/raw.json",
+  "evidence_sha256": "a92bc51acf4e876496ec2352673202f8f02ee2216e9adc3a3d193a18ec20fc88",
+  "method": "real_product",
+  "error": "ValueError: Product/receipt mismatch (build): expected 38, found 37"
+}

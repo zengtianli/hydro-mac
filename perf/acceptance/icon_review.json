@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "name": "icon_review",
+  "app_id": "hydro-mac-oss",
+  "command": "~/Dev/.venv/bin/python ~/Apps/chapter/engine/acceptors/icon_review.py",
+  "exit_code": 0,
+  "status": "passed",
+  "started_at": "2026-10-17T02:43:03.357220+08:00",
+  "finished_at": "2026-10-17T02:43:05.046818+08:00",
+  "input_sha256": "85d666617c7e3475bd27b49c1441c8ac4793b0e61dd3d820982679f89df2c7af",
+  "log": "perf/acceptance/run-3vhqs8p_/icon_review.log",
+  "log_sha256": "8533e2ee30c4a36b967aed55cc0984623256b6d6c9dc5820a92fff79f3fea3e4",
+  "summary": "机器审阅：尺寸齐全、非空白（16–1024 px 共 10 个表示，浅色/深色底拼图已存）",
+  "detail": {
+    "summary": "机器审阅：尺寸齐全、非空白（16–1024 px 共 10 个表示，浅色/深色底拼图已存）",
+    "passed": true,
+    "icns": "icon/AppIcon.icns",
+    "icns_sha256": "180229e14bd4b7a2ec6d184e451875231fa78230ede5b62cc7fbe1fbb0b4b871",
+    "representations": [
+      {
+        "name": "icon_16x16.png",
+        "expected_px": 16,
+        "present": true,
+        "size": [
+          16,
+          16
+        ],
+        "blank": false,
+        "note": "极差 249，标准差 91.3"
+      },
+      {
+        "name": "icon_16x16@2x.png",
+        "expected_px": 32,
+        "present": true,
+        "size": [
+          32,
+          32
+        ],
+        "blank": false,
+        "note": "极差 253，标准差 101.1"
+      },
+      {
+        "name": "icon_32x32.png",
+        "expected_px": 32,
+        "present": true,
+        "size": [
+          32,
+          32
+        ],
+        "blank": false,
+        "note": "极差 253，标准差 101.9"
+      },
+      {
+        "name": "icon_32x32@2x.png",
+        "expected_px": 64,
+        "present": true,
+        "size": [
+          64,
+          64
+        ],
+        "blank": false,
+        "note": "极差 251，标准差 104.0"
+      },
+      {
+        "name": "icon_128x128.png",
+        "expected_px": 128,
+        "present": true,
+        "size": [
+          128,
+          128
+        ],
+        "blank": false,
+        "note": "极差 255，标准差 105.8"
+      },
+      {
+        "name": "icon_128x128@2x.png",
+        "expected_px": 256,
+        "present": true,
+        "size": [
+          256,
+          256
+        ],
+        "blank": false,
+        "note": "极差 255，标准差 106.6"
+      },
+      {
+        "name": "icon_256x256.png",
+        "expected_px": 256,
+        "present": true,
+        "size": [
+          256,
+          256
+        ],
+        "blank": false,
+        "note": "极差 255，标准差 106.6"
+      },
+      {
+        "name": "icon_256x256@2x.png",
+        "expected_px": 512,
+        "present": true,
+        "size": [
+          512,
+          512
+        ],
+        "blank": false,
+        "note": "极差 255，标准差 107.1"
+      },
+      {
+        "name": "icon_512x512.png",
+        "expected_px": 512,
+        "present": true,
+        "size": [
+          512,
+          512
+        ],
+        "blank": false,
+        "note": "极差 255，标准差 107.1"
+      },
+      {
+        "name": "icon_512x512@2x.png",
+        "expected_px": 1024,
+        "present": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "blank": false,
+        "note": "极差 251，标准差 107.4"
+      }
+    ],
+    "contact_sheet": "perf/acceptance/icon_review.png",
+    "contact_sheet_sha256": "47a9d1251d30245da2601a7517cef462ca57c9ed5627904fc1c3847927355756",
+    "method": "iconutil 展开 + Pillow 像素检查（机器审阅，非审美判断）"
+  },
+  "previous_observation": {
+    "path": "perf/acceptance/attempts/icon_review/20261017T024302756138+0800-fh3r7u7k",
+    "manifest_sha256": "855dc281ffba83e2e66fd12a3517452be3cdd94708b8d9d62e31808e01bf1bba"
+  },
+  "run_id": "run-3vhqs8p_",
+  "evidence_file": "perf/acceptance/run-3vhqs8p_/icon_review.json"
+}

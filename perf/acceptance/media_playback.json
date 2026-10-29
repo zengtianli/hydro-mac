@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "name": "media_playback",
+  "app_id": "hydro-mac-oss",
+  "command": "~/Dev/.venv/bin/python ~/Apps/chapter/engine/acceptors/media_playback.py",
+  "exit_code": 0,
+  "status": "passed",
+  "started_at": "2026-10-17T02:43:15.246640+08:00",
+  "finished_at": "2026-10-17T02:44:06.566373+08:00",
+  "input_sha256": "4f2dd10105713f73902a67fbb7bc87cc157b8c90cead7a07e0c97d1da1cc4fd2",
+  "log": "perf/acceptance/run-gfzj08yl/media_playback.log",
+  "log_sha256": "6f7d5317a2c3e069ed669afda3ba9f065f335423cea986cfaf7de08548be7550",
+  "summary": "1 个本地视频 ffprobe/ffmpeg 全量解码通过（docs/demo/overview.mp4 12.0s h264）；推广页 1 个视频在无界面浏览器中实际播放（8.9/12s）",
+  "detail": {
+    "summary": "1 个本地视频 ffprobe/ffmpeg 全量解码通过（docs/demo/overview.mp4 12.0s h264）；推广页 1 个视频在无界面浏览器中实际播放（8.9/12s）",
+    "passed": true,
+    "local_videos": [
+      {
+        "path": "docs/demo/overview.mp4",
+        "bytes": 106861,
+        "sha256": "b90817421b9c326335f460dc309c88829726aef7f179f585aedadbd35b60b4c6",
+        "duration": 12.0,
+        "codec": "h264",
+        "size": [
+          1180,
+          760
+        ],
+        "decode_ok": true,
+        "decode_errors": null,
+        "ok": true
+      }
+    ],
+    "page_url": "https://app-mac-hydro-oss.tianli.cyou/",
+    "page_videos": [
+      {
+        "src": "https://app-mac-hydro-oss.tianli.cyou/assets/mac/hydro-mac-oss/demo.mp4",
+        "ready_state": 4,
+        "duration": 12,
+        "current_time": 8.892519,
+        "paused": false,
+        "error": null,
+        "video_width": 1180,
+        "video_height": 760,
+        "tracks": 1,
+        "play_error": null,
+        "ok": true
+      }
+    ],
+    "page_title": "HydroMac · 水利工具箱 · 原生 Mac 水利工具箱的公开版，提供八类查询与计算；示例为合成数据，与自用版分别维护。",
+    "page_screenshot": "perf/acceptance/media_playback.png",
+    "browser": {
+      "binary": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "kind": "chrome_headless",
+      "version": "Google Chrome 155.0.8059.84"
+    },
+    "local_sha256": [
+      "b90817421b9c326335f460dc309c88829726aef7f179f585aedadbd35b60b4c6"
+    ],
+    "method": "ffprobe/ffmpeg 全量解码 + 隔离无界面浏览器静音播放（readyState/currentTime/duration）",
+    "limits": [
+      "静音自动播放；字幕文字与拖动进度未做人工审阅"
+    ]
+  },
+  "previous_observation": {
+    "path": "perf/acceptance/attempts/media_playback/20261017T024314749308+0800-e7pi78f6",
+    "manifest_sha256": "39208ee93ba4ede6163e1959b6a2b6f6aee23ab325cb06f9cf046a62bd969ef1"
+  },
+  "run_id": "run-gfzj08yl",
+  "evidence_file": "perf/acceptance/run-gfzj08yl/media_playback.json"
+}

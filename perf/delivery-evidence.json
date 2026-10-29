@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "checks": {
+    "icon_review": {
+      "result": "passed",
+      "scope": "icon",
+      "method": "ui_automation",
+      "checked_at": "2026-10-17T02:43:05.046818+08:00",
+      "input_sha256": "85d666617c7e3475bd27b49c1441c8ac4793b0e61dd3d820982679f89df2c7af",
+      "evidence": "perf/acceptance/run-3vhqs8p_/icon_review.json",
+      "evidence_sha256": "2d0510060f2130b754952726afb612eb7c931dd82798d24246d2a562bda23a6f",
+      "detail": "builtin:icon_review：~/Dev/.venv/bin/python ~/Apps/chapter/engine/acceptors/icon_review.py → 机器审阅：尺寸齐全、非空白（16–1024 px 共 10 个表示，浅色/深色底拼图已存）"
+    },
+    "product_basics": {
+      "result": "passed",
+      "scope": "product_basics",
+      "method": "real_product",
+      "checked_at": "2026-10-18T10:05:36.676459+08:00",
+      "input_sha256": "a6e3a96cbf704ff1d7b754376e6f8310685680ffead6f8cb365b20ed84dbb628",
+      "evidence": "perf/acceptance/run-i5jhqdj2/product_basics.json",
+      "evidence_sha256": "e13af4abf02437cbdb4f067f32e1098636d4bfd2d9f946593189c91998bec9fa",
+      "detail": "sop.accept：python3 scripts/accept/product_basics.py → 已装包四项基本功能通过；56/56 项真实检查；iCloud 为隔离目录链路"
+    },
+    "installed_icon": {
+      "result": "passed",
+      "scope": "installed_icon",
+      "method": "ui_automation",
+      "checked_at": "2026-10-17T13:47:50.509839+08:00",
+      "input_sha256": "0c7efb9a244ed06dbb37b114e2c25466a0ce782582a5d04a1184e8bd10466471",
+      "evidence": "perf/acceptance/run-uy8rvlru/installed_icon.json",
+      "evidence_sha256": "10c919a62fdbf29b42d26655993b2ee2289b5cb51cf805ea800860f00bfb9643",
+      "detail": "builtin:installed_icon：~/Dev/.venv/bin/python ~/Apps/chapter/engine/acceptors/installed_icon.py → 系统实际显示的装机图标与源图标一致（水利工具箱.app 1.0.1 (37)：256px 均差 3.9 超差 0.00%，512px 均差 4.59 超差 0.06%；macOS 27.2.0，离屏读取）"
+    },
+    "homepage_desktop": {
+      "result": "passed",
+      "scope": "promo_ui",
+      "method": "ui_automation",
+      "checked_at": "2026-10-16T12:58:08.258097+08:00",
+      "input_sha256": "ff1c0dc9427e54981bff1dc69f02f3311e9c40b6ec7ac98a37e56bde1013ca9d",
+      "evidence": "perf/acceptance/run-1zulqgl6/homepage_desktop.json",
+      "evidence_sha256": "0689452c771bb1dda5560164184f5950b4df1e61fe772a5fb6c82cbe1cffd893",
+      "detail": "builtin:homepage_desktop：~/Dev/.venv/bin/python ~/Apps/chapter/engine/acceptors/homepage.py --viewport desktop → desktop 1440px：HTTP 200，标题「HydroMac · 水利工具箱 · 原生 Mac 水利工具箱的公开版，提供八类查询与计算；示例为合成数据，与自用版分别维护。」，无横向溢出，4 张图片全部加载"
+    },
+    "homepage_mobile": {
+      "result": "passed",
+      "scope": "promo_ui",
+      "method": "ui_automation",
+      "checked_at": "2026-10-16T12:58:07.003111+08:00",
+      "input_sha256": "ff1c0dc9427e54981bff1dc69f02f3311e9c40b6ec7ac98a37e56bde1013ca9d",
+      "evidence": "perf/acceptance/run-bi06ka8r/homepage_mobile.json",
+      "evidence_sha256": "132fb54111e9929fd48baf74f3dae3762a6501d7179fa52ef8e44f981cc61b0d",
+      "detail": "builtin:homepage_mobile：~/Dev/.venv/bin/python ~/Apps/chapter/engine/acceptors/homepage.py --viewport mobile → mobile 390px：HTTP 200，标题「HydroMac · 水利工具箱 · 原生 Mac 水利工具箱的公开版，提供八类查询与计算；示例为合成数据，与自用版分别维护。」，无横向溢出，4 张图片全部加载"
+    },
+    "media_playback": {
+      "result": "passed",
+      "scope": "media",
+      "method": "ui_automation",
+      "checked_at": "2026-10-17T02:44:06.566373+08:00",
+      "input_sha256": "4f2dd10105713f73902a67fbb7bc87cc157b8c90cead7a07e0c97d1da1cc4fd2",
+      "evidence": "perf/acceptance/run-gfzj08yl/media_playback.json",
+      "evidence_sha256": "c725d0dd78069e676b296153aadc860b037af5696e8eb26be2489f38dfceb8cd",
+      "detail": "builtin:media_playback：~/Dev/.venv/bin/python ~/Apps/chapter/engine/acceptors/media_playback.py → 1 个本地视频 ffprobe/ffmpeg 全量解码通过（docs/demo/overview.mp4 12.0s h264）；推广页 1 个视频在无界面浏览器中实际播放（8.9/12s）"
+    },
+    "agent_cli": {
+      "result": "passed",
+      "scope": "agent_cli",
+      "method": "real_product",
+      "checked_at": "2026-10-16T20:19:33.188154+08:00",
+      "input_sha256": "b5d6efc7685bbb62c1230d8b9b3926d52e9a86dadc3c1aca0fbd2f15ea3fadfa",
+      "evidence": "perf/acceptance/run-vl237onq/agent_cli.json",
+      "evidence_sha256": "0b45b058795cda4f8cfc6d0ce4c7ed3c5be5f9a1d0569f774b04e0aa2f79365d",
+      "detail": "builtin:agent_cli：~/Dev/.venv/bin/python ~/Apps/chapter/engine/acceptors/agent_cli.py → 界面功能对照 15 项：命令 14 项，只能真人或只在窗口 1 项，暂缺 0 项；读回 hydromac status"
+    },
+    "native_ui": {
+      "result": "passed",
+      "scope": "ui",
+      "method": "ui_automation",
+      "checked_at": "2026-10-18T10:05:17.455344+08:00",
+      "input_sha256": "2e414ad7a032ccaf4954c02ff671a9d605cb664bebe2d35e643655ad68e93487",
+      "evidence": "perf/acceptance/run-uo7erter/native_ui.json",
+      "evidence_sha256": "e0b4857aac8eb622d404bc3a51e3c41e9cc605a16987befe76f4008ccffc89cf",
+      "detail": "sop.accept：python3 scripts/accept/native_ui.py → native_ui: 44/44 actual checks"
+    },
+    "functionality": {
+      "result": "failed",
+      "scope": "code",
+      "method": "real_product",
+      "checked_at": "2026-10-17T21:14:20.047600+08:00",
+      "input_sha256": "60b7f26d3c7253f63ee54e55c4a695f30feecd069a10a204fae40b4a8e77483c",
+      "evidence": "perf/acceptance/run-77hr0vd1/functionality.json",
+      "evidence_sha256": "7c6e8bfac3a7e7dd562c4ee45bf6a4d7cbf2606caa5cf4fa0e2079ff112202f7",
+      "detail": "sop.accept：python3 scripts/accept/functionality.py → functionality: 0/1 actual checks"
+    },
+    "recovery": {
+      "result": "failed",
+      "scope": "code",
+      "method": "real_product",
+      "checked_at": "2026-10-17T21:17:01.852785+08:00",
+      "input_sha256": "60b7f26d3c7253f63ee54e55c4a695f30feecd069a10a204fae40b4a8e77483c",
+      "evidence": "perf/acceptance/run-y3hums55/recovery.json",
+      "evidence_sha256": "93c413cbf03002167f0f1827b69b3750d051f09ca466e818618fba8bb9913d70",
+      "detail": "sop.accept：python3 scripts/accept/recovery.py → recovery: 0/1 actual checks"
+    },
+    "privacy": {
+      "result": "failed",
+      "scope": "code",
+      "method": "real_product",
+      "checked_at": "2026-10-17T21:17:58.286558+08:00",
+      "input_sha256": "60b7f26d3c7253f63ee54e55c4a695f30feecd069a10a204fae40b4a8e77483c",
+      "evidence": "perf/acceptance/run-0c5pa9hu/privacy.json",
+      "evidence_sha256": "2dc8d0bd61d98b7eb46616c90038eab5838911255a4235a475f6a7e5d76c3a62",
+      "detail": "sop.accept：python3 scripts/accept/privacy.py → privacy: 0/1 actual checks"
+    },
+    "cli_entry": {
+      "result": "passed",
+      "scope": "cli_entry",
+      "method": "real_product",
+      "checked_at": "2026-10-18T10:04:55.591735+08:00",
+      "input_sha256": "3f40954932a60e1ab07f020a1955cac2a7b2a56eb7bfe2b295fe2160e10206ac",
+      "evidence": "perf/acceptance/run-7mtq67rb/cli_entry.json",
+      "evidence_sha256": "0f93489bf775c819644ae4bc844376a31edf6ac99f8f6ae66fc9dafbf8961d7e",
+      "detail": "builtin:cli_entry：~/Dev/.venv/bin/python ~/Apps/chapter/engine/acceptors/cli_entry.py → 命令行在 App 里：hydromac — usage: hydromac <command> [--json]"
+    }
+  },
+  "updated_at": "2026-10-18T10:05:36.910850+08:00"
+}

@@ -1,0 +1,83 @@
+{
+  "summary": "mobile 390px：HTTP 200，标题「HydroMac · 水利工具箱 · 原生 Mac 水利工具箱的公开版，提供八类查询与计算；示例为合成数据，与自用版分别维护。」，无横向溢出，4 张图片全部加载",
+  "passed": true,
+  "url": "https://app-mac-hydro-oss.tianli.cyou/",
+  "viewport": [
+    390,
+    844
+  ],
+  "http_status": 200,
+  "title": "HydroMac · 水利工具箱 · 原生 Mac 水利工具箱的公开版，提供八类查询与计算；示例为合成数据，与自用版分别维护。",
+  "inner_width": 390,
+  "scroll_width": 390,
+  "horizontal_overflow": false,
+  "images": [
+    {
+      "src": "https://app-mac-hydro-oss.tianli.cyou/assets/mac/hydro-mac-oss/icon.png?v=a19ce813e4",
+      "complete": true,
+      "natural_width": 640,
+      "natural_height": 640,
+      "rendered_width": 36,
+      "rendered_height": 36,
+      "alt": ""
+    },
+    {
+      "src": "https://app-mac-hydro-oss.tianli.cyou/assets/mac/hydro-mac-oss/01.jpg",
+      "complete": true,
+      "natural_width": 1180,
+      "natural_height": 760,
+      "rendered_width": 322,
+      "rendered_height": 207,
+      "alt": "公开版纳污能力计算界面：合成示例的功能区 A、B 干流段与小计结果。"
+    },
+    {
+      "src": "https://app-mac-hydro-oss.tianli.cyou/assets/mac/hydro-mac-oss/02.jpg",
+      "complete": true,
+      "natural_width": 1180,
+      "natural_height": 760,
+      "rendered_width": 354,
+      "rendered_height": 229,
+      "alt": "公开版降雨数据分析界面：六步管线运行后的 15 个分区汇总，合成示例数据。"
+    },
+    {
+      "src": "https://app-mac-hydro-oss.tianli.cyou/assets/mac/hydro-mac-oss/icon.png?v=a19ce813e4",
+      "complete": true,
+      "natural_width": 640,
+      "natural_height": 640,
+      "rendered_width": 72,
+      "rendered_height": 72,
+      "alt": "HydroMac · 水利工具箱 图标"
+    }
+  ],
+  "videos": [
+    {
+      "src": "https://app-mac-hydro-oss.tianli.cyou/assets/mac/hydro-mac-oss/demo.mp4",
+      "ready_state": 0,
+      "duration": null,
+      "current_time": 0,
+      "paused": true,
+      "error": null,
+      "video_width": 0,
+      "video_height": 0,
+      "tracks": 1,
+      "play_error": null
+    }
+  ],
+  "failed_requests": [],
+  "retried_requests": [],
+  "requests": 6,
+  "screenshot": "perf/acceptance/homepage_mobile.png",
+  "screenshot_sha256": "b78024314d4aa55a024761bf454339969d589b37cd11fcdca732cc514bb7ed93",
+  "screenshot_check": "极差 249，标准差 53.5",
+  "browser": {
+    "binary": "/Users/tianli/Library/Caches/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+    "kind": "headless_shell",
+    "version": "Google Chrome for Testing 151.0.7922.34"
+  },
+  "probe_timed_out": true,
+  "method": "隔离无界面浏览器（临时配置、无调试端口、不操作桌面）经本地透传代理加载线上页面，探针读取布局与资源状态",
+  "limits": [
+    "响应式视口，不等于真机",
+    "机器判定布局与资源；视觉美观未做人工审阅"
+  ]
+}

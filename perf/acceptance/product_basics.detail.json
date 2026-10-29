@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "app_id": "hydro-mac-oss",
+  "spec_digest": "a2eb9d53b41091848eed0e8ca82732016b2a1a8d13d7dd4a16516aaa348dae32",
+  "features": {
+    "settings": {
+      "result": "passed",
+      "method": "real_product",
+      "evidence": "perf/acceptance/product-basics-b5fe6b2311f64748af78fcf98d2a1fb4/raw.json",
+      "evidence_sha256": "23b069990b5d87dfdaa646a02f72d1204cb9aff0b81dc0f7ae0356c641cb597a",
+      "checks": [
+        "settings.bundle_receipt_matches",
+        "settings.current_source_matches",
+        "settings.signature_valid",
+        "settings.credentials_excluded",
+        "settings.error_preserves_data",
+        "settings.interaction",
+        "settings.never_visible_or_key",
+        "settings.persisted_readback",
+        "settings.settings-dark.png.upgrade_actual_button_target",
+        "settings.settings-dark.png.upgrade_image_rendered",
+        "settings.settings-dark.png.upgrade_native_titlebar",
+        "settings.settings-dark.png.upgrade_window_offscreen",
+        "settings.settings-light.png.upgrade_actual_button_target",
+        "settings.settings-light.png.upgrade_image_rendered",
+        "settings.settings-light.png.upgrade_native_titlebar",
+        "settings.settings-light.png.upgrade_window_offscreen",
+        "settings.native_exit_success",
+        "settings.user_data_and_installed_bytes_unchanged"
+      ]
+    },
+    "shortcuts": {
+      "result": "passed",
+      "method": "real_product",
+      "evidence": "perf/acceptance/product-basics-b5fe6b2311f64748af78fcf98d2a1fb4/raw.json",
+      "evidence_sha256": "23b069990b5d87dfdaa646a02f72d1204cb9aff0b81dc0f7ae0356c641cb597a",
+      "checks": [
+        "shortcuts.bundle_receipt_matches",
+        "shortcuts.current_source_matches",
+        "shortcuts.signature_valid",
+        "shortcuts.action_path",
+        "shortcuts.cli_binding_uses_shared_adapter",
+        "shortcuts.conflict_or_reserved_keys",
+        "shortcuts.disable_restore",
+        "shortcuts.saved_binding_readback",
+        "shortcuts.native_exit_success",
+        "shortcuts.user_data_and_installed_bytes_unchanged"
+      ]
+    },
+    "icloud": {
+      "result": "passed",
+      "method": "real_product",
+      "evidence": "perf/acceptance/product-basics-b5fe6b2311f64748af78fcf98d2a1fb4/raw.json",
+      "evidence_sha256": "23b069990b5d87dfdaa646a02f72d1204cb9aff0b81dc0f7ae0356c641cb597a",
+      "checks": [
+        "icloud.bundle_receipt_matches",
+        "icloud.current_source_matches",
+        "icloud.signature_valid",
+        "icloud.conflict_or_corrupt_recovery",
+        "icloud.disable_preserves_data",
+        "icloud.push_pull",
+        "icloud.unavailable_local_fallback",
+        "icloud.native_exit_success",
+        "icloud.user_data_and_installed_bytes_unchanged"
+      ]
+    },
+    "updates": {
+      "result": "passed",
+      "method": "real_product",
+      "evidence": "perf/acceptance/product-basics-b5fe6b2311f64748af78fcf98d2a1fb4/raw.json",
+      "evidence_sha256": "23b069990b5d87dfdaa646a02f72d1204cb9aff0b81dc0f7ae0356c641cb597a",
+      "checks": [
+        "updates.bundle_receipt_matches",
+        "updates.current_source_matches",
+        "updates.signature_valid",
+        "updates.check_result",
+        "updates.data_preservation",
+        "updates.failure_recovery",
+        "updates.options_or_store_entry",
+        "updates.updates-dark.png.upgrade_actual_button_target",
+        "updates.updates-dark.png.upgrade_image_rendered",
+        "updates.updates-dark.png.upgrade_native_titlebar",
+        "updates.updates-dark.png.upgrade_window_offscreen",
+        "updates.updates-light.png.upgrade_actual_button_target",
+        "updates.updates-light.png.upgrade_image_rendered",
+        "updates.updates-light.png.upgrade_native_titlebar",
+        "updates.updates-light.png.upgrade_window_offscreen",
+        "updates.native_exit_success",
+        "updates.public_manual_download_boundary",
+        "updates.actual_isolated_manual_upgrade_preserves_data",
+        "updates.user_data_and_installed_bytes_unchanged"
+      ]
+    }
+  },
+  "summary": "已装包四项基本功能通过；56/56 项真实检查；iCloud 为隔离目录链路",
+  "scope": "installed; real product copy/native controls/actions/fresh processes/isolated cloud and public GitHub transport fixture and genuine newer bundle manual installation; Apple cross-device delivery untested",
+  "error": null
+}

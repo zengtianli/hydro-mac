@@ -1,0 +1,10 @@
+{
+  "summary": "recovery: 0/1 actual checks",
+  "checks": {
+    "execution_completed": false
+  },
+  "evidence": "perf/acceptance/recovery-458bbc33ab134a7f90a648197ebad066/raw.json",
+  "evidence_sha256": "17af82e17ac00d23b1158f0ff0810cb1685cf4b9ad7785b2653efbeb4e88e097",
+  "method": "real_product",
+  "error": "ValueError: Product/receipt mismatch (build): expected 38, found 37"
+}

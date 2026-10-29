@@ -86,3 +86,13 @@ env -u HYDROMAC_BASICS_APP -u HYDROMAC_BASICS_RECEIPT chapter sop accept --app h
 新任务 claims PID 75601 / chapter-task:03ee67e4186c47388237b70dcb79d059；源和入口事实详见 chapter-completion-20261016.md。当前实际装机已从 (18) 经原安装器更新到稳定签名、公证的 1.0.1 (26)，逐文件、完整 designated requirement、spctl/stapler 和真实构建来源全部读回；真实设置/iCloud/账号/后台保留。该已装包默认 `chapter sop accept --app hydro-mac-oss --check product_basics --json` 实际退出 0，完整 14 行为、56/56 断言，正式原件 perf/acceptance/run-laowhl6d/product_basics.json 由 app_sop 写入，未手改 delivery-evidence。
 
 随后修真实原生侧栏离屏可读性与每产品构建输出保护，源码已变；(26) 的通过不等于新源码已通过。原 BuildSlot 在开机/采样保护标记存在时实际返回 75，不外套全机锁或绕静门；最新 test 任务 6bde9f2c7e1345baa229f77ad79370bb 交原队列接续，完成后用 scripts/delivery/resume.py 回读最新来源与默认已装版验收。仍只报告本机隔离 iCloud 往返，不把苹果跨设备传输、旧包或当前未发行源码说成已经验证。
+
+## 2026-10-16 当前已装与公开发行 (31)
+
+本次续派 claims 为 PID 44215 / chapter-task:03ee67e4186c47388237b70dcb79d059，原声明保持。真实并行 BuildSlot 编译、Mini 原 Developer ID 签名/公证后，公开包已沿原安装器安装 1.0.1 (31)，bundle 与完整签名身份保留；来源提交 478c1def44adfe7565365f2f67613d8b6717fc21，主程序 SHA256 4e05a5408cd4eb66cce14d60080a6a0cf4ddfcd7ea850df0441605a54f56fd6e，receipt SHA256 77130fcbc9ea5c3de0607af7a76e0ce80733edfea0fc97a991c48b0db920b0d6。实际版本/逐文件/签名/公证回读在 build/install-product-basics-20261015/installed-proof.json；旧 (26) 可回溯，未激活真实窗口、合成输入、停止后台或改用户数据。
+
+默认已装固定 `chapter sop accept --app hydro-mac-oss --check product_basics --json` 已实际退出 0，四项 passed、完整 14 行为和 56/56 实际断言，正式原件 perf/acceptance/run-6p8q3a4u/product_basics.json 与 app_sop 自动写入的 perf/delivery-evidence.json。真实侧栏可读性修复同时通过 native_ui 44/44；当前源码测试已由正式 --test-only 入口记录通过。候选、(26) 旧证据与这次已装原件明确分开。
+
+正式 GitHub v1.0.1-31 现已发布并匿名 HTTPS 下载验证，发行/已装的版本、主程序及全部文件一致；新 perf/release.json 记录公开包 3136172 bytes / SHA256 05e44322725bfcd95979a91c328bacc654b72726801b09346d47600ebf6a6ede 和真实 Developer ID/公证回读。真正默认网络更新检查在重识别的已装副本执行，未注入测试传输，live-update.json 为当前/最新 1.0.1 (31)、up_to_date，下载 URL/SHA 正确。仍不改用户自动检查或其他偏好。
+
+iCloud 的通过范围保持本机隔离链路，苹果服务器/跨设备未验；公开发行不改变此结论。历史性能数字仍属 2026-10-12 本地 (8)/旧 v1.0.0 包，README 和生成页已明确不代表当前公开 (31)。Lintel 真实产品计划/规范通过，但 Chapter 的 agent_forbidden 阻止本 Agent 网页发布，目录还需 owner lintel 修 p/lintel.html 目标；素材/性能交原队列。详细现状、原件、计划路径与主会话 CLI 接手命令见 chapter-completion-20261016.md 最新章节，不让本人再次手测或确认验收。

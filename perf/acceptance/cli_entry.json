@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": "cli_entry",
+  "app_id": "hydro-mac-oss",
+  "command": "~/Dev/.venv/bin/python ~/Apps/chapter/engine/acceptors/cli_entry.py",
+  "exit_code": 0,
+  "status": "passed",
+  "started_at": "2026-10-18T10:04:54.635652+08:00",
+  "finished_at": "2026-10-18T10:04:55.591735+08:00",
+  "input_sha256": "3f40954932a60e1ab07f020a1955cac2a7b2a56eb7bfe2b295fe2160e10206ac",
+  "log": "perf/acceptance/run-7mtq67rb/cli_entry.log",
+  "log_sha256": "3e4539727930aa97c8d8bf2f1a01f6a804089d7c210d52f4e0667d406f3a5c95",
+  "summary": "命令行在 App 里：hydromac — usage: hydromac <command> [--json]",
+  "detail": {
+    "summary": "命令行在 App 里：hydromac — usage: hydromac <command> [--json]",
+    "passed": true,
+    "commands": [
+      "hydromac"
+    ],
+    "app": "io.github.zengtianli.HydroMac",
+    "host_app": "/Applications/水利工具箱.app",
+    "target": "/Applications/水利工具箱.app/Contents/Resources/bin/hydromac",
+    "inside_app": true,
+    "help_summary": "usage: hydromac <command> [--json]",
+    "entries": [
+      {
+        "command": "hydromac",
+        "link": "~/.local/bin/hydromac",
+        "target": "/Applications/水利工具箱.app/Contents/Resources/bin/hydromac",
+        "inside_app": true,
+        "executable": true,
+        "exit_code": 0,
+        "summary": "usage: hydromac <command> [--json]",
+        "error": null
+      }
+    ]
+  },
+  "previous_observation": {
+    "path": "perf/acceptance/attempts/cli_entry/20261018T100453931803+0800-lapn77au",
+    "manifest_sha256": "e7a26dfcb8bec6e88059717988df9660f0fc62ccd355a43cbe03839a56c6fc51"
+  },
+  "run_id": "run-7mtq67rb",
+  "evidence_file": "perf/acceptance/run-7mtq67rb/cli_entry.json"
+}
