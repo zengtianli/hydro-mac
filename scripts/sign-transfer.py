@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / 'build/水利工具箱.app'
 WORK = ROOT / 'build/install-product-basics-20261015'
 IDENTITY = 'Developer ID Application: tianli Zeng (B9LJH93LA4)'
-HELPER = Path.home() / 'Dev/tools/cc-home/skills/macmini/scripts/login_run.py'
+HELPER = Path.home() / 'Dev/tools/cc-home/tools/mac_pair/login_run.py'
 
 def call(words, timeout=60):
     result = subprocess.run(list(map(str, words)), capture_output=True, text=True, timeout=timeout)
